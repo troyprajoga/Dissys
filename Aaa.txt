@@ -1,0 +1,210 @@
+Here’s a complete study guide for Weeks 2–5, covering all the main points, comparisons, and key concepts from your Distributed Systems course.
+It’s organized for efficient review before the mid-exam — concise but comprehensive.
+
+⸻
+
+🧩 WEEK 2 — INTRODUCTION TO DISTRIBUTED SYSTEMS
+
+Definition
+
+A distributed system is a collection of autonomous computing elements that appear to users as a single coherent system.
+
+Reasons for Distribution
+	•	Resource Sharing – Access shared data, storage, or computation power.
+	•	Transparency – Hide the distributed nature (location, concurrency, replication).
+	•	Openness – Interoperate with other systems regardless of OS or environment.
+	•	Scalability – Easily add more nodes or resources as the system grows.
+
+False Assumptions (Pitfalls)
+
+False Assumption	Reality
+The network is reliable	Networks fail — design for resilience.
+The network is secure	Security must be enforced, not assumed.
+The network is homogeneous	Systems differ in OS, architecture, etc.
+The topology does not change	Nodes join and leave frequently.
+Latency is zero	There’s always delay in communication.
+Bandwidth is infinite	It’s limited and costly.
+Transport cost is zero	Communication consumes resources.
+There is one administrator	Multiple domains → distributed ownership.
+
+Architectural Style Components
+	1.	Components: Replaceable modules/services.
+	2.	Interfaces: Define how users or other modules interact.
+	3.	Connectors: Handle communication between components.
+	4.	Configuration: Overall arrangement of components and connectors.
+
+Quality Requirements
+
+Maintainability, Scalability, Testability, Deployability, Evolvability, Reliability, Security, Usability, Observability.
+
+⸻
+
+⚙️ WEEK 3 — DISTRIBUTED SYSTEMS ARCHITECTURE
+
+Parallel Computing
+	•	Uses multiple processors to work on the same task simultaneously.
+	•	Often used for scientific simulations, AI model training, or rendering.
+	•	Shared memory (multiprocessor) vs message passing (multicomputer).
+
+Cluster Computing
+	•	A group of similar, networked computers acting as one system.
+	•	Typically homogeneous (same OS/hardware).
+	•	Used in search engines, banking servers, HPC labs.
+	•	Problems: limited scalability, centralized failure, resource inefficiency.
+
+Grid Computing
+	•	Combines distributed, heterogeneous systems across organizations.
+	•	Enables collaboration and resource sharing via virtual organizations.
+	•	Examples: Folding@Home, CERN’s LHC grid, SETI@Home.
+	•	Architecture Layers:
+	1.	Fabric
+	2.	Connectivity
+	3.	Resource
+	4.	Collective
+	5.	Application
+
+Middleware & Integration Methods
+
+Method	Description
+File Transfer	Simple, rigid. Manual updates.
+Shared Database	More flexible, possible bottleneck.
+RPC (Remote Procedure Call)	Synchronous, both systems must be online.
+Messaging	Asynchronous, decouples time and space.
+
+Distributed Pervasive Systems
+	•	Ubiquitous systems: Context-aware, embedded in environment (smart homes).
+	•	Mobile computing: Focuses on movement and connectivity (GPS, mobile apps).
+	•	Sensor networks: Many simple nodes collecting and sharing data.
+
+IoT – Edge – Cloud
+	•	IoT: Network of connected sensors/devices.
+	•	Edge: Processes data locally to reduce latency.
+	•	Cloud: Centralized storage and analytics.
+
+⸻
+
+🧠 WEEK 4 — MICROSERVICES ARCHITECTURE
+
+Challenges in Distributed Systems
+	•	Network latency, partial failure, concurrency — lead to complex integration needs.
+
+Architectural Styles
+
+Type	Description
+Monolithic	One large, tightly coupled application.
+Microservices	Independent, loosely coupled services via APIs.
+SOA	Service-oriented but often heavier enterprise model.
+Event-Driven	Components react to events asynchronously.
+
+Monolithic Architecture
+
+Pros:
+	•	Simple, fast to develop, easy to test and deploy.
+Cons:
+	•	Hard to scale, long release cycles, low agility, single point of failure.
+
+Microservices Architecture
+
+Definition:
+
+A service-oriented architecture composed of loosely coupled components with bounded contexts.
+Each service can be deployed, updated, and scaled independently.
+
+Pros:
+	•	Scalability, agility, resilience, independent teams.
+Cons:
+	•	Network complexity, debugging difficulty, operational overhead.
+
+Migration (The Strangler Pattern)
+	1.	Stop adding features to the monolith.
+	2.	Create new ones as separate microservices.
+	3.	Use Anti-Corruption Layer (ACL) for integration.
+	4.	Gradually phase out the monolith.
+
+When to Migrate
+	•	When system complexity, scalability, or team size outgrows the monolith.
+
+Examples
+
+Monolithic	Microservices
+WordPress	Amazon
+Magento	Netflix
+Django	Uber
+
+
+⸻
+
+☁️ WEEK 5 — CLOUD COMPUTING
+
+Definition
+
+Cloud computing provides virtualized resources as services over the Internet, dynamically scalable and on-demand.
+CLOUD: Common, Location-independent, Online Utility on Demand.
+
+Evolution
+
+Mainframe → Client-server → Grid → Utility → Cloud Computing.
+
+Core Components
+	•	Clients: Devices (thin, thick, or mobile).
+	•	Data Centers: Host applications and storage.
+	•	Distributed Servers: Replicated globally for performance and reliability.
+
+Virtualization
+	•	Enables multiple OS instances on one machine.
+	•	Host: Physical machine.
+	•	Guest: Virtualized OS.
+	•	Virtualization layer: Manages the virtual environment.
+
+Cloud Characteristics
+
+Feature	Explanation
+Broad Network Access	Accessible anywhere.
+On-Demand Self-Service	Users provision resources instantly.
+Resource Pooling	Shared across multiple users.
+Rapid Elasticity	Auto scaling up/down.
+Measured Service	Pay for what you use.
+
+Cloud Models
+
+Model	Description	Example
+IaaS	Infrastructure (VMs, storage, network).	AWS EC2, Azure, GCE
+PaaS	Development platform.	AWS Elastic Beanstalk, Azure App Service
+SaaS	Ready-to-use applications.	Google Workspace, Office 365
+
+Deployment Models
+
+Model	Description	Example
+Public Cloud	Shared, cost-effective.	AWS, Azure
+Private Cloud	Exclusive to one org.	VMware, AWS VPC
+Hybrid Cloud	Combines both for flexibility.	Government or finance sectors
+
+Applications
+	•	Mobile Cloud Computing
+	•	Healthcare (EHRs, medical records)
+	•	Cloud Gaming (NVIDIA GeForce Now)
+	•	Storage (Dropbox, Google Drive)
+
+Comparison: On-Prem vs Cloud
+
+On-Premises	Cloud
+High cost, local maintenance	Pay-as-you-go, managed services
+Limited scalability	Rapid elasticity
+Internal security	Provider-managed security
+Hardware required	No hardware needed
+
+
+⸻
+
+✅ OVERALL TAKEAWAYS (WEEK 2–5)
+
+Topic	Focus	Key Concept
+Week 2	Foundations	Definition, transparency, false assumptions
+Week 3	Architectures	Parallel, Cluster, Grid, Middleware, IoT
+Week 4	Software Design	Monolith vs Microservices, migration
+Week 5	Modern Infrastructure	Virtualization, Cloud models, Deployment
+
+
+⸻
+
+Would you like me to turn this into a condensed 1-page cheat sheet (bullet-style, ideal for memorization before exam)?
